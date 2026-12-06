@@ -112,7 +112,9 @@
     border-radius:50%; background:var(--accent);
   }
   .sec li strong { color:var(--text); }
-  a { color:var(--accent); text-underline-offset:3px; }
+  a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; cursor:pointer; -webkit-tap-highlight-color:rgba(31,111,104,.2); }
+  a:hover { text-decoration-thickness:2px; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
 
   /* ---------- Contact ---------- */
   .contact {
@@ -128,8 +130,10 @@
   .mail span.ico { flex:none; }
   .mail a {
     direction:ltr; unicode-bidi:plaintext; text-align:start; font-weight:600;
-    min-width:0; overflow-wrap:anywhere; word-break:break-all; text-decoration:none;
+    min-width:0; overflow-wrap:anywhere; word-break:break-all; text-decoration:underline;
   }
+  .mail { position:relative; }
+  .mail a::after { content:""; position:absolute; inset:0; border-radius:12px; } /* the whole box is tappable */
 
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:32px; }
 
@@ -231,58 +235,58 @@
   <header class="hero">
     <span class="badge">سياسة الخصوصية</span>
     <h1>سياسة الخصوصية لتطبيق <bdi>NeeTube</bdi></h1>
-    <p>نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيفية جمع المعلومات واستخدامها وحمايتها عند استخدامك للتطبيق.</p>
+    <p>نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيفية جمع المعلومات واستخدامها وحمايتها عند استخدامك التطبيق.</p>
     <div class="meta"><strong>آخر تحديث:</strong> ديسمبر 2026 &nbsp;·&nbsp; <strong>المطوّر:</strong> <bdi>MohamedSoftware</bdi></div>
   </header>
 
   <div class="summary">
     <div><b>سجل المشاهدة محلي</b>يُحفظ على جهازك فقط ولا يُرسل إلى خوادمنا.</div>
-    <div><b>لا نصل لكلمة المرور</b>نستخدم الاسم والبريد والصورة فقط عند تسجيل الدخول.</div>
-    <div><b>حذف خلال 48 ساعة</b>اطلب حذف بياناتك في أي وقت عبر البريد.</div>
+    <div><b>لا نصل إلى كلمة المرور</b>نستخدم الاسم والبريد الإلكتروني والصورة فقط عند تسجيل الدخول.</div>
+    <div><b>الحذف خلال 48 ساعة</b>اطلب حذف بياناتك في أي وقت عبر البريد الإلكتروني.</div>
   </div>
 
-  <p style="margin:0 0 18px">مرحباً بك في تطبيق <strong><bdi>NeeTube</bdi></strong> (المملوك والمطوَّر بواسطة <strong><bdi>MohamedSoftware</bdi></strong>).</p>
+  <p style="margin:0 0 18px">مرحبًا بك في تطبيق <strong><bdi>NeeTube - MindfulVideo</bdi></strong> (المملوك والمطوَّر بواسطة <strong><bdi>MohamedSoftware</bdi></strong>).</p>
 
   <section class="sec">
     <h2><span class="num">1</span>المعلومات التي نجمعها وكيفية استخدامها</h2>
     <ul>
-      <li><strong>بيانات الحساب (تسجيل الدخول عبر جوجل):</strong> عند اختيارك تسجيل الدخول باستخدام حساب جوجل (<bdi>Google Sign-In</bdi>)، نصل فقط إلى معلومات ملفك الشخصي الأساسية (الاسم، البريد الإلكتروني، وصورة الملف الشخصي) لغرض المصادقة، وتخصيص تجربتك، وربط حالة اشتراكك. نحن لا نصل إلى كلمة المرور الخاصة بك أو بياناتك الحساسة الأخرى.</li>
-      <li><strong>البيانات المخزنة محلياً على جهازك (<bdi>Local Storage</bdi>):</strong> يتم تخزين <strong>سجل المشاهدة (<bdi>Watch History</bdi>)</strong>، وذاكرة التخزين المؤقت للبحث (<bdi>Search Cache</bdi>)، وإعدادات اللغة ومؤقت الجلسة <strong>محلياً على هاتفك فقط</strong>. لا يتم إرسال سجل مشاهداتك إلى خوادمنا الخارجية، ويمكنك مسحه أو إيقافه مؤقتاً في أي وقت من داخل التطبيق.</li>
-      <li><strong>استعلامات البحث والذكاء الاصطناعي:</strong> عند البحث عن فيديوهات، يتم تمرير نص البحث عبر خادمنا الوسيط الآمن (<bdi>Cloudflare Workers</bdi>) لمعالجة نية البحث باستخدام واجهات برمجة تطبيقات الذكاء الاصطناعي (<bdi>Gemini API</bdi>) وجلب نتائج الفيديوهات من يوتيوب (<bdi>YouTube API</bdi>) دون ربط عمليات البحث بهويتك الشخصية.</li>
+      <li><strong>بيانات الحساب (تسجيل الدخول باستخدام <bdi>Google</bdi>):</strong> عند اختيارك تسجيل الدخول باستخدام حساب <bdi>Google</bdi> (<bdi>Google Sign-In</bdi>)، نصل فقط إلى معلومات ملفك الشخصي الأساسية (الاسم والبريد الإلكتروني وصورة الملف الشخصي) لأغراض المصادقة وتخصيص تجربتك وربط حالة اشتراكك. لا نصل إلى كلمة المرور الخاصة بك ولا إلى بياناتك الحساسة الأخرى.</li>
+      <li><strong>البيانات المخزَّنة محليًا على جهازك (<bdi>Local Storage</bdi>):</strong> يُخزَّن <strong>سجل المشاهدة</strong> (<bdi>Watch History</bdi>) وذاكرة التخزين المؤقت للبحث (<bdi>Search Cache</bdi>) وإعدادات اللغة ومؤقت الجلسة <strong>محليًا على جهازك فقط</strong>. لا نرسل سجل مشاهداتك إلى أي خادم خارجي، ويمكنك مسحه أو إيقافه مؤقتًا في أي وقت من داخل التطبيق.</li>
+      <li><strong>استعلامات البحث والذكاء الاصطناعي:</strong> عند البحث عن مقاطع فيديو، نمرّر نص البحث عبر الخادم الوكيل الآمن الخاص بنا (<bdi>Cloudflare Workers</bdi>) لمعالجة قصد البحث باستخدام واجهة <bdi>Gemini API</bdi> للذكاء الاصطناعي، ولجلب نتائج مقاطع الفيديو من خدمات <bdi>YouTube API Services</bdi>، دون ربط عمليات البحث بهويتك الشخصية.</li>
     </ul>
   </section>
 
   <section class="sec">
-    <h2><span class="num">2</span>خدمات الطرف الثالث (<bdi>Third-Party Services</bdi>)</h2>
-    <p>يستخدم التطبيق خدمات خارجية موثوقة قد تجمع معلومات تُستخدم لتحديد هوية جهازك وفقاً لسياساتها الخاصة:</p>
+    <h2><span class="num">2</span>خدمات الجهات الخارجية (<bdi>Third-Party Services</bdi>)</h2>
+    <p>يعتمد التطبيق على خدمات خارجية موثوقة قد تجمع معرّفات الأجهزة وفقًا لسياسات الخصوصية الخاصة بها:</p>
     <ul>
-      <li><strong>خدمات جوجل بلاي (<bdi>Google Play Services</bdi>) وفوترة جوجل بلاي (<bdi>Google Play Billing</bdi>):</strong> لإدارة المصادقة والاشتراكات الشهرية والسنوية المدفوعة بأمان دون تخزين بيانات بطاقتك البنكية لدينا.</li>
-      <li><strong>خدمات يوتيوب (<bdi>YouTube API Services</bdi>):</strong> لعرض الفيديوهات داخل التطبيق. باستخدامك للتطبيق، فإنك توافق أيضاً على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">بنود خدمة يوتيوب</a> و<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية جوجل</a>.</li>
-      <li><strong>إعلانات جوجل (<bdi>Google AdMob</bdi>):</strong> لعرض إعلانات بانر وإعلانات أصلية (<bdi>Native</bdi>) غير مزعجة في النسخة المجانية من التطبيق. قد تستخدم <bdi>AdMob</bdi> معرّف الإعلانات الخاص بجهازك (<bdi>Advertising ID</bdi>) لتخصيص الإعلانات وقياس أدائها. وفي المنطقة الاقتصادية الأوروبية (<bdi>EEA</bdi>)، نستخدم منصة موافقة المستخدم من جوجل (<bdi>Google UMP</bdi>) لطلب موافقتك قبل عرض الإعلانات.</li>
+      <li><strong>خدمات <bdi>Google Play</bdi> وخدمة <bdi>Google Play Billing</bdi>:</strong> لإدارة المصادقة والاشتراكات الشهرية والسنوية المدفوعة بأمان، ولا نجمع بيانات بطاقة الدفع الخاصة بك ولا نخزّنها.</li>
+      <li><strong>خدمات <bdi>YouTube API Services</bdi>:</strong> لعرض مقاطع الفيديو داخل التطبيق. باستخدامك التطبيق، فإنك توافق أيضًا على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">شروط خدمة <bdi>YouTube</bdi></a> و<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية <bdi>Google</bdi></a>.</li>
+      <li><strong><bdi>Google AdMob</bdi>:</strong> لعرض إعلانات البانر والإعلانات الأصلية (<bdi>Native</bdi>) غير المزعجة في النسخة المجانية من التطبيق. قد تستخدم <bdi>AdMob</bdi> معرّف الإعلانات (<bdi>Advertising ID</bdi>) الخاص بجهازك لعرض الإعلانات وقياس أدائها. وفي المنطقة الاقتصادية الأوروبية (<bdi>EEA</bdi>)، نستخدم منصة <bdi>Google User Messaging Platform</bdi> (<bdi>UMP</bdi>) لطلب موافقتك قبل عرض الإعلانات.</li>
     </ul>
   </section>
 
   <section class="sec">
     <h2><span class="num">3</span>الاحتفاظ بالبيانات وحذفها (<bdi>Data Retention &amp; Deletion</bdi>)</h2>
     <ul>
-      <li>يتم حذف عناصر سجل المشاهدة تلقائياً بعد مرور 48 ساعة أو عند تجاوز الحد الأقصى للتخزين المحلي، كما يمكنك حذف السجل بالكامل فوراً بضغطة زر.</li>
-      <li>إذا قمت بتسجيل الدخول عبر جوجل وتود حذف بيانات حسابك المرتبطة بالتطبيق نهائياً، يمكنك التواصل معنا عبر البريد الإلكتروني أدناه وسنقوم بحذفها خلال 48 ساعة.</li>
+      <li>تُحذف عناصر سجل المشاهدة تلقائيًا بعد مرور 48 ساعة أو عند بلوغ الحد الأقصى للتخزين المحلي، ويمكنك أيضًا حذف السجل بالكامل فورًا بنقرة واحدة.</li>
+      <li>إذا سجّلت الدخول باستخدام حساب <bdi>Google</bdi> وأردت حذف بيانات حسابك المرتبطة بالتطبيق نهائيًا، فيمكنك التواصل معنا عبر البريد الإلكتروني أدناه، وسنحذفها خلال 48 ساعة.</li>
     </ul>
   </section>
 
   <section class="sec">
     <h2><span class="num">4</span>خصوصية الأطفال (<bdi>Children’s Privacy</bdi>)</h2>
-    <p>تطبيق <bdi>NeeTube</bdi> غير موجَّه للأطفال دون سن 13 عاماً، ولا نجمع عن قصد أي معلومات شخصية من الأطفال.</p>
+    <p>تطبيق <bdi>NeeTube</bdi> غير موجَّه للأطفال دون سن 13 عامًا، ولا نجمع عن قصد أي معلومات شخصية من الأطفال.</p>
   </section>
 
   <section class="sec">
-    <h2><span class="num">5</span>التعديلات على سياسة الخصوصية</h2>
-    <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر. سيتم نشر أي تغييرات على هذه الصفحة وتحديث تاريخ «آخر تحديث» أعلاه.</p>
+    <h2><span class="num">5</span>التغييرات على سياسة الخصوصية</h2>
+    <p>قد نحدّث سياسة الخصوصية من وقت لآخر. وسننشر أي تغييرات على هذه الصفحة مع تحديث تاريخ «آخر تحديث» أعلاه.</p>
   </section>
 
   <section class="contact">
-    <h2><span class="num">6</span>تواصل معنا (<bdi>Contact Us</bdi>)</h2>
-    <p>إذا كانت لديك أي أسئلة أو استفسارات حول سياسة الخصوصية أو طلب حذف البيانات، يرجى التواصل معنا عبر البريد الإلكتروني:</p>
+    <h2><span class="num">6</span>اتصل بنا (<bdi>Contact Us</bdi>)</h2>
+    <p>إذا كانت لديك أي أسئلة حول سياسة الخصوصية أو أردت طلب حذف بياناتك، يُرجى الاتصال بنا عبر البريد الإلكتروني:</p>
     <div class="mail"><span class="ico">✉️</span><a href="mailto:mohamed.emad.software1@gmail.com">mohamed.emad.software1@gmail.com</a></div>
   </section>
 </article>
@@ -302,7 +306,7 @@
     <div><b>Deletion within 48 hours</b>Request deletion of your data anytime by email.</div>
   </div>
 
-  <p style="margin:0 0 18px">Welcome to <strong>NeeTube</strong> (developed and operated by <strong>MohamedSoftware</strong>).</p>
+  <p style="margin:0 0 18px">Welcome to <strong>NeeTube - MindfulVideo</strong> (developed and operated by <strong>MohamedSoftware</strong>).</p>
 
   <section class="sec">
     <h2><span class="num">1</span>Information We Collect and How We Use It</h2>
@@ -348,7 +352,7 @@
   </section>
 </article>
 
-<footer>© 2026 MohamedSoftware · NeeTube</footer>
+<footer><bdi>© 2026 MohamedSoftware · NeeTube - MindfulVideo</bdi></footer>
 </main>
 </body>
 </html>
