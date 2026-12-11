@@ -241,10 +241,10 @@
   </header>
 
   <div class="summary">
-    <div><b>تسجيل الدخول اختياري</b>استخدم التطبيق كضيف دون إنشاء حساب.</div>
+    <div><b>بدون حسابات أو بريد إلكتروني</b>لا حاجة لتسجيل الدخول ولا لتقديم أي بيانات شخصية.</div>
     <div><b>سجل المشاهدة محلي</b>يُحفظ على جهازك فقط ولا يُرسل إلى خوادمنا.</div>
     <div><b>لا نبيع بياناتك</b>ولا نشاركها مع أي جهة لأغراض تسويقية.</div>
-    <div><b>احذف حسابك فورًا</b>من داخل التطبيق، أو اطلب ذلك عبر البريد الإلكتروني.</div>
+    <div><b>تحكّم فوري في بياناتك</b>امسح بياناتك المحلية بنقرة واحدة من داخل التطبيق.</div>
   </div>
 
   <p style="margin:0 0 18px">مرحبًا بك في تطبيق <strong><bdi>NeeTube - MindfulVideo</bdi></strong> (المملوك والمطوَّر بواسطة <strong><bdi>MohamedSoftware</bdi></strong>).</p>
@@ -252,11 +252,10 @@
   <section class="sec">
     <h2><span class="num">1</span>المعلومات التي نجمعها وكيفية استخدامها</h2>
     <ul>
-      <li><strong>وضع الضيف (<bdi>Guest Mode</bdi>):</strong> تسجيل الدخول <strong>اختياري تمامًا</strong>. يمكنك استخدام التطبيق بالكامل كضيف دون إنشاء حساب أو تقديم أي بيانات شخصية، ويظل اشتراكك في <bdi>NeeTube Plus</bdi> فعّالًا على جهازك عبر حساب <bdi>Google Play</bdi> الخاص بك.</li>
-      <li><strong>بيانات الحساب (عند اختيارك ربط حساب):</strong> إذا أنشأت حسابًا، نجمع <strong>بريدك الإلكتروني وكلمة مرور</strong> تختارها. لا نخزّن كلمة المرور نفسها، بل نخزّن نسخة مشفّرة منها بطريقة لا تسمح باسترجاعها (<bdi>hash</bdi>)، ونستخدم بريدك الإلكتروني فقط لتسجيل الدخول وإرسال رموز التحقق واستعادة كلمة المرور.</li>
+      <li><strong>الاستخدام بدون حساب (<bdi>No Account Required</bdi>):</strong> يعمل التطبيق بالكامل دون تسجيل دخول، ولا نجمع اسمك ولا بريدك الإلكتروني ولا أي بيانات شخصية أخرى. ويظل اشتراكك في <bdi>NeeTube Plus</bdi> فعّالًا على جهازك عبر حساب <bdi>Google Play</bdi> الخاص بك.</li>
       <li><strong>البيانات المخزَّنة محليًا على جهازك (<bdi>Local Storage</bdi>):</strong> يُخزَّن <strong>سجل المشاهدة</strong> (<bdi>Watch History</bdi>) وذاكرة التخزين المؤقت للبحث (<bdi>Search Cache</bdi>) وإعدادات اللغة و<strong>إعدادات مؤقت الجلسة والاستراحة</strong> <strong>محليًا على جهازك فقط</strong>. لا نرسل سجل مشاهداتك إلى أي خادم خارجي، ويمكنك مسحه أو إيقافه مؤقتًا في أي وقت من داخل التطبيق.</li>
       <li><strong>استعلامات البحث والذكاء الاصطناعي:</strong> عند البحث عن مقاطع فيديو، نمرّر نص البحث عبر الخادم الوكيل الآمن الخاص بنا (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"><bdi>Cloudflare Workers</bdi></a>) لمعالجة قصد البحث باستخدام واجهة <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener"><bdi>Gemini API</bdi></a> للذكاء الاصطناعي، ولجلب نتائج مقاطع الفيديو من خدمات <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener"><bdi>YouTube API Services</bdi></a>، دون ربط عمليات البحث بهويتك الشخصية.</li>
-      <li><strong>التحقق من الاشتراك:</strong> عند الاشتراك، نرسل رمز الشراء الذي يصدره <bdi>Google Play</bdi> إلى خادمنا للتحقق من صحة الاشتراك لدى <bdi>Google</bdi>، ونحتفظ بنسخة مشفّرة منه مع نوع الباقة وتاريخ انتهائها فقط.</li>
+      <li><strong>التحقق من الاشتراك:</strong> عند الاشتراك، نرسل رمز الشراء الذي يصدره <bdi>Google Play</bdi> إلى خادمنا للتحقق من صحة الاشتراك لدى <bdi>Google</bdi> بشكل لحظي (<bdi>Stateless</bdi>)، دون تخزين أي سجلات للمستخدمين أو للاشتراكات في قواعد بيانات.</li>
       <li><strong>لا نبيع بياناتك:</strong> لا نبيع أي بيانات للمستخدمين ولا نؤجّرها ولا نشاركها مع أي جهة لأغراض تسويقية.</li>
     </ul>
   </section>
@@ -268,7 +267,7 @@
       <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener"><bdi>Google Play Billing</bdi></a>:</strong> لمعالجة الاشتراكات الشهرية والسنوية المدفوعة بأمان. تتم عملية الدفع بالكامل لدى <bdi>Google Play</bdi>، ولا نجمع بيانات بطاقة الدفع الخاصة بك ولا نخزّنها.</li>
       <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener"><bdi>YouTube API Services</bdi></a>:</strong> لعرض مقاطع الفيديو داخل التطبيق. باستخدامك التطبيق، فإنك توافق أيضًا على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">شروط خدمة <bdi>YouTube</bdi></a> و<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية <bdi>Google</bdi></a>.</li>
       <li><strong><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener"><bdi>Google AdMob</bdi></a>:</strong> لعرض <strong>إعلانات البانر التكيفية</strong> (<bdi>Adaptive Banner Ads</bdi>) في النسخة المجانية فقط، وتختفي الإعلانات تمامًا عند الاشتراك في باقة <bdi>NeeTube Plus</bdi>. قد تستخدم <bdi>AdMob</bdi> معرّف الإعلانات (<bdi>Advertising ID</bdi>) الخاص بجهازك لعرض الإعلانات وقياس أدائها. وفي المنطقة الاقتصادية الأوروبية (<bdi>EEA</bdi>)، نستخدم منصة <bdi>Google User Messaging Platform</bdi> (<bdi>UMP</bdi>) لطلب موافقتك قبل عرض الإعلانات.</li>
-      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"><bdi>Cloudflare</bdi></a>:</strong> لاستضافة الخادم الوكيل الذي يمرّر طلبات البحث ويدير الحسابات والتحقق من الاشتراكات.</li>
+      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"><bdi>Cloudflare</bdi></a>:</strong> لاستضافة الخادم الوكيل الذي يمرّر طلبات البحث ويتحقق من الاشتراكات لحظيًا دون تخزين أي بيانات شخصية.</li>
     </ul>
   </section>
 
@@ -276,9 +275,8 @@
     <h2><span class="num">3</span>الاحتفاظ بالبيانات وحذفها (<bdi>Data Retention &amp; Deletion</bdi>)</h2>
     <ul>
       <li>تُحذف عناصر سجل المشاهدة تلقائيًا بعد مرور 48 ساعة أو عند بلوغ الحد الأقصى للتخزين المحلي، ويمكنك أيضًا حذف السجل بالكامل فورًا بنقرة واحدة.</li>
-      <li><strong>الحذف من داخل التطبيق:</strong> إذا ربطت حسابًا، يمكنك <strong>حذف حسابك وبياناتك فورًا</strong> من تبويب <strong>الملف الشخصي ← حذف الحساب</strong>. يؤدي ذلك إلى حذف بريدك الإلكتروني وبيانات حسابك من خوادمنا نهائيًا.</li>
-      <li><strong>الحذف عبر البريد الإلكتروني:</strong> يمكنك أيضًا طلب حذف حسابك وبياناتك بالتواصل معنا عبر البريد الإلكتروني أدناه، وسننفّذ طلبك خلال 48 ساعة.</li>
-      <li>حذف الحساب لا يلغي اشتراكك في <bdi>Google Play</bdi> تلقائيًا؛ يمكنك إلغاؤه من إعدادات الاشتراكات في متجر <bdi>Google Play</bdi>.</li>
+      <li><strong>لا توجد بيانات حساب لحذفها:</strong> نظرًا لعدم إنشاء حسابات أو تخزين بيانات شخصية على خوادمنا، لا توجد لدينا بيانات حساب لحذفها. وتبقى بياناتك المحلية تحت سيطرتك الكاملة على جهازك.</li>
+      <li><strong>إلغاء الاشتراك:</strong> يتم إلغاء اشتراكك المدفوع مباشرة من إعدادات الاشتراكات في متجر <bdi>Google Play</bdi>.</li>
     </ul>
   </section>
 
@@ -309,10 +307,10 @@
   </header>
 
   <div class="summary">
-    <div><b>Sign-in is optional</b>Use the app as a guest without creating an account.</div>
+    <div><b>No accounts or email</b>No sign-in and no personal details required.</div>
     <div><b>Watch history stays local</b>Stored on your device only and never uploaded to our servers.</div>
     <div><b>We never sell your data</b>Nor share it with anyone for marketing purposes.</div>
-    <div><b>Delete your account instantly</b>From inside the app, or request it by email.</div>
+    <div><b>Instant control of your data</b>Clear your local data with one tap from inside the app.</div>
   </div>
 
   <p style="margin:0 0 18px">Welcome to <strong>NeeTube - MindfulVideo</strong> (developed and operated by <strong>MohamedSoftware</strong>).</p>
@@ -320,11 +318,10 @@
   <section class="sec">
     <h2><span class="num">1</span>Information We Collect and How We Use It</h2>
     <ul>
-      <li><strong>Guest Mode:</strong> Signing in is <strong>completely optional</strong>. You can use the full app as a guest without creating an account or providing any personal data, and your NeeTube Plus subscription stays active on your device through your Google Play account.</li>
-      <li><strong>Account Information (if you choose to link an account):</strong> If you create an account, we collect your <strong>email address and a password</strong> you choose. We never store your password itself — only a one-way hashed version that cannot be reversed. Your email is used only to sign you in, send verification codes, and reset your password.</li>
+      <li><strong>No Account Required:</strong> The app works fully without signing in, and we do not collect your name, your email address, or any other personal data. Your NeeTube Plus subscription stays active on your device through your Google Play account.</li>
       <li><strong>Locally Stored Data:</strong> Your <strong>Watch History</strong>, search cache, language preferences, and <strong>session timer &amp; break reminder settings</strong> are stored <strong>locally on your device only</strong>. We do not upload your watch history to external servers, and you can pause or clear it anytime within the app.</li>
       <li><strong>Search Queries &amp; AI Processing:</strong> Search queries are routed securely through our proxy server (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Workers</a>) to filter search intent via the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API</a> and fetch video results via <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services</a> without linking queries to your personal identity.</li>
-      <li><strong>Subscription Verification:</strong> When you subscribe, the purchase token issued by Google Play is sent to our server to verify the subscription with Google. We keep only a hashed copy of it, together with the plan type and expiry date.</li>
+      <li><strong>Subscription Verification:</strong> When you subscribe, the purchase token issued by Google Play is sent to our server to verify the subscription with Google in real time (stateless), without storing any user or subscription records in a database.</li>
       <li><strong>We Do Not Sell Your Data:</strong> We never sell, rent, or share user data with anyone for marketing purposes.</li>
     </ul>
   </section>
@@ -336,7 +333,7 @@
       <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Billing</a>:</strong> Used for secure processing of monthly and annual subscriptions. Payment is handled entirely by Google Play; we do not collect or store your payment card details.</li>
       <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services</a>:</strong> Used to deliver video playback. By using NeeTube, you also agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
       <li><strong><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob</a>:</strong> Used to display <strong>Adaptive Banner Ads</strong> in the free version only; ads disappear completely when you subscribe to NeeTube Plus. AdMob may use your device's Advertising ID to serve and measure ads. In the European Economic Area (EEA), we use Google's User Messaging Platform (Google UMP) to request your consent before ads are served.</li>
-      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>:</strong> Hosts our proxy server, which routes search requests and handles accounts and subscription verification.</li>
+      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>:</strong> Hosts our proxy server, which routes search requests and verifies subscriptions in real time without storing any personal data.</li>
     </ul>
   </section>
 
@@ -344,9 +341,8 @@
     <h2><span class="num">3</span>Data Retention and Deletion</h2>
     <ul>
       <li>Watch history entries are automatically pruned after 48 hours or upon reaching local storage limits, and can be manually deleted at any time.</li>
-      <li><strong>In-app deletion:</strong> If you linked an account, you can <strong>delete your account and data instantly</strong> from <strong>Profile → Delete Account</strong>. This permanently removes your email and account data from our servers.</li>
-      <li><strong>Deletion by email:</strong> You can also request deletion of your account and data by contacting us at the email address below, and we will process your request within 48 hours.</li>
-      <li>Deleting your account does not automatically cancel your Google Play subscription; you can cancel it from the subscriptions settings in the Google Play Store.</li>
+      <li><strong>No account data to delete:</strong> Because no accounts are created and no personal data is stored on our servers, there is no account data for us to delete. Your local data stays fully under your control on your device.</li>
+      <li><strong>Cancelling your subscription:</strong> Your paid subscription is cancelled directly from the subscriptions settings in the Google Play Store.</li>
     </ul>
   </section>
 
