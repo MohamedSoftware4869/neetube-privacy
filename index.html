@@ -4,14 +4,20 @@
 <meta name="google-site-verification" content="M6YBx-Eq_XeRIFQr5ZuxbZT3TTbbPY5GW-ArMA6pjlI" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سياسة الخصوصية | Privacy Policy – NeeTube</title>
-<meta name="description" content="Privacy Policy for NeeTube – سياسة الخصوصية لتطبيق NeeTube">
+<title>سياسة الخصوصية | Privacy Policy – NeeTube - MindfulVideo</title>
+<meta name="description" content="Privacy Policy for NeeTube - MindfulVideo – سياسة الخصوصية لتطبيق NeeTube - MindfulVideo">
 <meta name="color-scheme" content="light dark">
 
 <style>
+/* Fix: author CSS such as "article{display:block}" overrides the browser's
+   default [hidden] rule, so both languages stayed visible. This restores it. */
+[hidden] { display:none !important; }
+
 :root {
   --bg:#f3f6f6; --card:#ffffff; --text:#1c2a2e; --muted:#64767c;
   --accent:#1f6f68; --accent-soft:#e3f1ef; --border:#dde6e7;
+  --on-accent:#f3f6f6;
+  --snow:225,243,255;
   --shadow:0 1px 2px rgba(16,40,44,.05), 0 6px 20px rgba(16,40,44,.06);
 }
 
@@ -19,15 +25,17 @@
   :root {
     --bg:#0f1517; --card:#172023; --text:#e5eced; --muted:#93a5a9;
     --accent:#6cc4ba; --accent-soft:#1a2c2c; --border:#25343a;
+    --on-accent:#0f1517;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
   }
 }
 
-/* Seasonal winter theme */
+/* Seasonal winter theme (dark by default) */
 html.winter {
   --bg:#0D151E; --card:#14212E; --text:#E8F1F5; --muted:#8DA3B5;
   --accent:#5EC2E6; --accent-text:#5EC2E6; --accent-strong:#5EC2E6;
   --accent-soft:#182C3D; --border:#203548;
+  --on-accent:#0D151E;
 }
 
 @media (prefers-color-scheme: light) {
@@ -35,6 +43,8 @@ html.winter {
     --bg:#EAF4F8; --card:#FFFFFF; --text:#12212B; --muted:#4F6B7A;
     --accent:#1B7FA3; --accent-text:#17647F; --accent-strong:#17647F;
     --accent-soft:#DCEEF5; --border:#C9DEE8;
+    --on-accent:#FFFFFF;
+    --snow:35,115,160;
   }
 }
 
@@ -53,7 +63,7 @@ html.winter .num {
 html.winter .logo,
 html.winter .switch button[aria-pressed="true"] {
   background:var(--accent-strong);
-  color:#fff;
+  color:var(--on-accent);
 }
 
 html.winter .sec,
@@ -80,12 +90,12 @@ html.winter .hero .badge::before {
   width:100%;
   height:100%;
   pointer-events:none;
-  z-index:0;
+  z-index:50;
   display:block;
 }
 
 @media print {
-  #winter-snow { display:none !important; }
+  #winter-snow, .topbar { display:none !important; }
 }
 
 * { box-sizing:border-box; }
@@ -101,7 +111,7 @@ body {
   color:var(--text);
   font-family:"Segoe UI","Noto Sans Arabic",Tahoma,system-ui,-apple-system,Arial,sans-serif;
   line-height:1.85;
-  font-size:16px;
+  font-size:clamp(15px, 14px + .3vw, 17px);
   -webkit-text-size-adjust:100%;
   overflow-wrap:break-word;
   word-break:normal;
@@ -157,7 +167,7 @@ bdi { unicode-bidi:isolate; }
   height:34px;
   border-radius:10px;
   background:var(--accent);
-  color:var(--bg);
+  color:var(--on-accent);
   display:grid;
   place-items:center;
   font-weight:800;
@@ -193,7 +203,7 @@ bdi { unicode-bidi:isolate; }
 
 .switch button[aria-pressed="true"] {
   background:var(--accent);
-  color:var(--bg);
+  color:var(--on-accent);
 }
 
 /* Layout */
@@ -217,24 +227,32 @@ bdi { unicode-bidi:isolate; }
   font-size:.85rem;
   font-weight:600;
   margin-bottom:12px;
+  letter-spacing:normal;
 }
 
 .hero h1 {
   margin:0 0 8px;
   font-size:clamp(1.6rem, 5vw, 2.2rem);
   line-height:1.3;
+  text-wrap:balance;
 }
 
 .hero p {
   margin:0 auto;
   max-width:620px;
   color:var(--muted);
+  text-wrap:pretty;
 }
 
 .meta {
   margin-top:14px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:2px 18px;
   font-size:.9rem;
   color:var(--muted);
+  overflow-wrap:anywhere;
 }
 
 .meta strong { color:var(--text); }
@@ -242,8 +260,8 @@ bdi { unicode-bidi:isolate; }
 /* Summary cards */
 .summary {
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap:12px;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(8px, 2vw, 12px);
   margin:8px 0 28px;
   align-items:stretch;
 }
@@ -254,8 +272,8 @@ bdi { unicode-bidi:isolate; }
   border-radius:14px;
   padding:14px 16px;
   box-shadow:var(--shadow);
-  font-size:.93rem;
-  line-height:1.6;
+  font-size:clamp(.78rem, 2.5vw, .93rem);
+  line-height:1.55;
   display:flex;
   flex-direction:column;
   gap:5px;
@@ -274,30 +292,70 @@ bdi { unicode-bidi:isolate; }
 .wrap,
 .topbar-inner,
 .lang,
-.sec,
 .contact,
-.summary,
-.summary > div {
+.summary {
   min-width:0;
 }
 
+.intro-note {
+  padding:14px 16px;
+  border:1px solid var(--border);
+  border-inline-start:4px solid var(--accent);
+  border-radius:12px;
+  background:var(--accent-soft);
+  margin:0 0 20px;
+}
+
+/* Sections */
+article { display:block; }
+
 .sec {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
   min-width:0;
   overflow:hidden;
 }
 
-.sec h2,
-.contact h2 {
-  min-width:0;
+.sec h2 {
+  display:flex;
+  align-items:center;
   flex-wrap:wrap;
+  gap:12px;
+  margin:0 0 10px;
+  font-size:1.15rem;
+  line-height:1.4;
+  min-width:0;
   overflow-wrap:anywhere;
 }
 
-.sec h2 .num { flex:0 0 32px; }
+.num {
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  display:grid;
+  place-items:center;
+  font-size:.9rem;
+  font-weight:800;
+}
 
-.sec ul { min-width:0; }
+.sec p { margin:8px 0; overflow-wrap:anywhere; }
+
+.sec ul {
+  margin:8px 0 0;
+  padding:0;
+  list-style:none;
+  min-width:0;
+}
 
 .sec li {
+  position:relative;
   min-width:0;
   padding:12px 14px;
   padding-inline-start:30px;
@@ -310,89 +368,10 @@ bdi { unicode-bidi:isolate; }
 }
 
 .sec li::before {
-  inset-inline-start:13px;
-  top:1.35em;
-}
-
-.sec li strong,
-.sec p,
-.contact p,
-.hero p {
-  overflow-wrap:anywhere;
-}
-
-.sec a {
-  overflow-wrap:anywhere;
-  word-break:break-word;
-}
-
-.intro-note {
-  padding:14px 16px;
-  border:1px solid var(--border);
-  border-inline-start:4px solid var(--accent);
-  border-radius:12px;
-  background:var(--accent-soft);
-  margin:0 0 20px;
-}
-
-.hero .badge { letter-spacing:normal; }
-.meta { overflow-wrap:anywhere; }
-.mail { min-width:0; }
-.mail a { max-width:100%; }
-
-/* Sections */
-article { display:block; }
-
-.sec {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:20px 22px;
-  margin-bottom:16px;
-  box-shadow:var(--shadow);
-}
-
-.sec h2 {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin:0 0 10px;
-  font-size:1.15rem;
-  line-height:1.4;
-}
-
-.num {
-  flex:none;
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  background:var(--accent-soft);
-  color:var(--accent);
-  display:grid;
-  place-items:center;
-  font-size:.9rem;
-  font-weight:800;
-}
-
-.sec p { margin:8px 0; }
-
-.sec ul {
-  margin:8px 0 0;
-  padding:0;
-  list-style:none;
-}
-
-.sec li {
-  position:relative;
-  padding-inline-start:20px;
-  margin:10px 0;
-}
-
-.sec li::before {
   content:"";
   position:absolute;
-  inset-inline-start:0;
-  top:.8em;
+  inset-inline-start:13px;
+  top:1.35em;
   width:7px;
   height:7px;
   border-radius:50%;
@@ -400,6 +379,11 @@ article { display:block; }
 }
 
 .sec li strong { color:var(--text); }
+
+.sec a {
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
 
 a {
   color:var(--accent);
@@ -431,11 +415,14 @@ a:focus-visible {
   margin:0 0 6px;
   font-size:1.15rem;
   display:flex;
+  flex-wrap:wrap;
   gap:12px;
   align-items:center;
+  min-width:0;
+  overflow-wrap:anywhere;
 }
 
-.contact p { margin:6px 0 14px; }
+.contact p { margin:6px 0 14px; overflow-wrap:anywhere; }
 
 .mail {
   display:flex;
@@ -446,6 +433,7 @@ a:focus-visible {
   border-radius:12px;
   padding:10px 14px;
   max-width:100%;
+  min-width:0;
 }
 
 .mail span.ico { flex:none; }
@@ -457,6 +445,7 @@ a:focus-visible {
   font-weight:600;
   overflow-wrap:anywhere;
   word-break:break-word;
+  max-width:100%;
 }
 
 footer {
@@ -470,11 +459,8 @@ footer {
 @media (max-width:600px) {
   .wrap { padding-inline:12px; }
   .hero { padding:30px 4px 20px; }
-  .summary {
-    grid-template-columns:minmax(0,1fr);
-    gap:10px;
-  }
-  .summary > div { padding:13px 14px; }
+  .summary > div { padding:10px 11px; border-radius:12px; }
+  .summary b { font-size:.9em; }
   .sec {
     padding:16px 14px;
     border-radius:14px;
@@ -492,6 +478,10 @@ footer {
   .contact { padding:17px 14px; }
   .switch button { padding:6px 12px; }
   .brand { gap:7px; }
+}
+
+@media (max-width:330px) {
+  .summary { grid-template-columns:minmax(0,1fr); }
 }
 
 @media (max-width:360px) {
@@ -530,13 +520,13 @@ footer {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <span class="logo">N</span>
+      <span class="logo" aria-hidden="true">N</span>
       <span>NeeTube</span>
     </div>
 
-    <div class="switch" role="group" aria-label="Language selection">
-      <button type="button" id="arBtn" aria-pressed="true">العربية</button>
-      <button type="button" id="enBtn" aria-pressed="false">English</button>
+    <div class="switch" role="group" aria-label="Language selection / اختيار اللغة">
+      <button type="button" id="arBtn" lang="ar" aria-pressed="true">العربية</button>
+      <button type="button" id="enBtn" lang="en" aria-pressed="false">English</button>
     </div>
   </div>
 </header>
@@ -549,7 +539,7 @@ footer {
     <span class="badge">🔒 سياسة الخصوصية</span>
     <h1>سياسة الخصوصية لتطبيق NeeTube</h1>
     <p>نحن نحترم خصوصيتك ونلتزم بحماية بياناتك. توضح هذه السياسة كيفية جمع المعلومات واستخدامها وحمايتها عند استخدامك لتطبيقنا.</p>
-    <div class="meta"><strong>آخر تحديث:</strong> ديسمبر 2026 &nbsp;·&nbsp; <strong>المطوّر:</strong> MohamedSoftware</div>
+    <div class="meta"><span><strong>آخر تحديث:</strong> ديسمبر 2026</span><span><strong>المطوّر:</strong> <bdi>MohamedSoftware</bdi></span></div>
   </header>
 
   <div class="summary">
@@ -566,9 +556,9 @@ footer {
     <ul>
       <li><strong>لا يتطلب حسابًا:</strong> يعمل التطبيق بالكامل دون تسجيل الدخول، ولا نجمع اسمك أو بريدك الإلكتروني أو أي بيانات شخصية أخرى. يظل اشتراك NeeTube Plus مرتبطًا بجهازك من خلال حسابك في Google Play.</li>
       <li><strong>البيانات المحفوظة محليًا:</strong> يتم تخزين <strong>سجل المشاهدة</strong> وذاكرة البحث المؤقتة وتفضيلات اللغة وإعدادات <strong>مؤقت الجلسة والاستراحة</strong> على جهازك فقط. لا نرفع سجل المشاهدة إلى خوادم خارجية، ويمكنك إيقافه مؤقتًا أو مسحه في أي وقت من داخل التطبيق.</li>
-      <li><strong>عمليات البحث والمعالجة بالذكاء الاصطناعي:</strong> تُمرَّر طلبات البحث بشكل آمن عبر خادمنا الوكيل (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"><bdi>Cloudflare Workers</bdi></a>) لمعالجة قصد البحث باستخدام واجهة <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener"><bdi>Gemini API</bdi></a> للذكاء الاصطناعي، ولجلب نتائج مقاطع الفيديو من خدمات <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener"><bdi>YouTube API Services</bdi></a>، دون ربط عمليات البحث بهويتك الشخصية.</li>
+      <li><strong>عمليات البحث والمعالجة بالذكاء الاصطناعي:</strong> تُمرَّر طلبات البحث بشكل آمن عبر خادمنا الوكيل (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer"><bdi>Cloudflare Workers</bdi></a>) لمعالجة قصد البحث باستخدام واجهة <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer"><bdi>Gemini API</bdi></a> للذكاء الاصطناعي، ولجلب نتائج مقاطع الفيديو من خدمات <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer"><bdi>YouTube API Services</bdi></a>، دون ربط عمليات البحث بهويتك الشخصية.</li>
       <li><strong>التحقق من الاشتراك:</strong> عند الاشتراك، نرسل رمز الشراء الذي يصدره <bdi>Google Play</bdi> إلى خادمنا للتحقق من صحة الاشتراك لدى <bdi>Google</bdi> بشكل لحظي (<bdi>Stateless</bdi>)، دون تخزين أي سجلات للمستخدمين أو للاشتراكات في قواعد بيانات.</li>
-      <li><strong>لا نبيع بياناتك:</strong> لا نبيع أي بيانات للمستخدمين ولا نؤجّرها ولا نشاركها مع أي جهة لأغراض تسويقية.</li>
+      <li><strong>لا نبيع بياناتك:</strong> لا نبيع أي بيانات للمستخدمين ولا نؤجّرها ولا نشاركها مع أي جهة لأغراض تسويقية، باستثناء ما تجمعه خدمات الإعلانات والتحليلات الخارجية المذكورة في القسم 2 وفق سياساتها الخاصة.</li>
     </ul>
   </section>
 
@@ -576,25 +566,27 @@ footer {
     <h2><span class="num">2</span>🔗 خدمات الجهات الخارجية (<bdi>Third-Party Services</bdi>)</h2>
     <p>يعتمد التطبيق على خدمات خارجية موثوقة قد تجمع معرّفات الأجهزة وفقًا لسياسات الخصوصية الخاصة بها:</p>
     <ul>
-      <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener"><bdi>Google Play Billing</bdi></a>:</strong> لمعالجة الاشتراكات الشهرية والسنوية المدفوعة بأمان. تتم عملية الدفع بالكامل لدى <bdi>Google Play</bdi>، ولا نجمع بيانات بطاقة الدفع الخاصة بك ولا نخزّنها.</li>
-      <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener"><bdi>YouTube API Services</bdi></a>:</strong> لعرض مقاطع الفيديو داخل التطبيق. باستخدامك التطبيق، فإنك توافق أيضًا على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">شروط خدمة <bdi>YouTube</bdi></a> و<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية <bdi>Google</bdi></a>.</li>
-      <li><strong>Firebase Analytics و Firebase Crashlytics:</strong> نستخدمهما لرصد الأعطال التقنية وتحسين استقرار التطبيق، وقياس الاستخدام العام للأقسام دون جمع أسماء أو بريد إلكتروني أو نصوص البحث التي تكتبها.</li>
-      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"><bdi>Cloudflare</bdi></a>:</strong> لاستضافة الخادم الوكيل الذي يمرّر طلبات البحث ويتحقق من الاشتراكات لحظيًا دون تخزين أي بيانات شخصية.</li>
+      <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"><bdi>Google Play Billing</bdi></a>:</strong> لمعالجة الاشتراكات الشهرية والسنوية المدفوعة بأمان. تتم عملية الدفع بالكامل لدى <bdi>Google Play</bdi>، ولا نجمع بيانات بطاقة الدفع الخاصة بك ولا نخزّنها.</li>
+      <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer"><bdi>YouTube API Services</bdi></a>:</strong> لعرض مقاطع الفيديو داخل التطبيق. باستخدامك التطبيق، فإنك توافق أيضًا على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">شروط خدمة <bdi>YouTube</bdi></a> و<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية <bdi>Google</bdi></a>.</li>
+      <li><strong><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer"><bdi>Google AdMob</bdi></a> (الإعلانات):</strong> يعرض التطبيق إعلانات للمستخدمين غير المشتركين في NeeTube Plus، وتُزال الإعلانات عند الاشتراك. قد تجمع خدمة الإعلانات معرّف الإعلانات (<bdi>Advertising ID</bdi>) وعنوان IP وبيانات الجهاز والاستخدام لعرض الإعلانات وقياس أدائها ومنع الاحتيال، وفقًا لسياسة <bdi>Google</bdi>. يمكنك إعادة تعيين معرّف الإعلانات أو إيقاف تخصيص الإعلانات من إعدادات جهازك في أي وقت.</li>
+      <li><strong><bdi>Firebase Analytics</bdi> و <bdi>Firebase Crashlytics</bdi>:</strong> نستخدمهما لرصد الأعطال التقنية وتحسين استقرار التطبيق، وقياس الاستخدام العام للأقسام دون جمع أسماء أو بريد إلكتروني أو نصوص البحث التي تكتبها. قد يجمعان تلقائيًا معرّف نسخة التطبيق وبيانات الجهاز الأساسية وفق <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية <bdi>Firebase</bdi></a>.</li>
+      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer"><bdi>Cloudflare</bdi></a>:</strong> لاستضافة الخادم الوكيل الذي يمرّر طلبات البحث ويتحقق من الاشتراكات لحظيًا دون تخزين أي بيانات شخصية.</li>
     </ul>
   </section>
 
   <section class="sec">
     <h2><span class="num">3</span>🗂️ الاحتفاظ بالبيانات وحذفها (<bdi>Data Retention &amp; Deletion</bdi>)</h2>
     <ul>
-      <li>تُحذف عناصر سجل المشاهدة تلقائيًا بعد مرور 48 ساعة أو عند بلوغ الحد الأقصى للتخزين المحلي، ويمكنك أيضًا حذف السجل بالكامل فورًا بنقرة واحدة.</li>
+      <li>تُحذف عناصر سجل المشاهدة تلقائيًا بعد مرور 48 ساعة أو عند بلوغ الحد الأقصى للتخزين المحلي، ويمكنك أيضًا حذف السجل بالكامل فورًا بنقرة واحدة. كما تُحذف جميع بيانات التطبيق المحلية عند إلغاء تثبيته.</li>
       <li><strong>لا توجد بيانات حساب لحذفها:</strong> نظرًا لعدم إنشاء حسابات أو تخزين بيانات شخصية على خوادمنا، لا توجد لدينا بيانات حساب لحذفها. وتبقى بياناتك المحلية تحت سيطرتك الكاملة على جهازك.</li>
+      <li><strong>بيانات الخدمات الخارجية:</strong> تحتفظ خدمات الإعلانات والتحليلات الخارجية بما تجمعه وفق سياساتها الخاصة، ولا نملك الاطلاع عليه بصورة تربطه بهويتك الشخصية.</li>
       <li><strong>إلغاء الاشتراك:</strong> يتم إلغاء اشتراكك المدفوع مباشرة من إعدادات الاشتراكات في متجر <bdi>Google Play</bdi>.</li>
     </ul>
   </section>
 
   <section class="sec">
     <h2><span class="num">4</span>🧒 خصوصية الأطفال (<bdi>Children’s Privacy</bdi>)</h2>
-    <p>تطبيق <bdi>NeeTube</bdi> غير موجَّه للأطفال دون سن 13 عامًا، ولا نجمع عن قصد أي معلومات شخصية من الأطفال.</p>
+    <p>تطبيق <bdi>NeeTube</bdi> غير موجَّه للأطفال دون سن 13 عامًا، ولا نجمع عن قصد أي معلومات شخصية من الأطفال. إذا علمت أن طفلًا قدّم لنا معلومات شخصية، يُرجى التواصل معنا لنتخذ الإجراء المناسب.</p>
   </section>
 
   <section class="sec">
@@ -613,12 +605,12 @@ footer {
 </article>
 
 <!-- ============================ English ============================ -->
-<article class="lang" lang="en" dir="ltr" id="en">
+<article class="lang" lang="en" dir="ltr" id="en" hidden>
   <header class="hero">
     <span class="badge">🔒 Privacy Policy</span>
     <h1>Privacy Policy for NeeTube</h1>
     <p>We respect your privacy and are committed to protecting your personal data. This policy explains how information is collected, used, and safeguarded when you use our mobile application.</p>
-    <div class="meta"><strong>Last Updated:</strong> December 2026 &nbsp;·&nbsp; <strong>Developer:</strong> MohamedSoftware</div>
+    <div class="meta"><span><strong>Last Updated:</strong> December 2026</span><span><strong>Developer:</strong> MohamedSoftware</span></div>
   </header>
 
   <div class="summary">
@@ -635,9 +627,9 @@ footer {
     <ul>
       <li><strong>No Account Required:</strong> The app works fully without signing in, and we do not collect your name, your email address, or any other personal data. Your NeeTube Plus subscription stays active on your device through your Google Play account.</li>
       <li><strong>Locally Stored Data:</strong> Your <strong>Watch History</strong>, search cache, language preferences, and <strong>session timer &amp; break reminder settings</strong> are stored <strong>locally on your device only</strong>. We do not upload your watch history to external servers, and you can pause or clear it anytime within the app.</li>
-      <li><strong>Search Queries &amp; AI Processing:</strong> Search queries are routed securely through our proxy server (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Workers</a>) to filter search intent via the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API</a> and fetch video results via <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services</a> without linking queries to your personal identity.</li>
+      <li><strong>Search Queries &amp; AI Processing:</strong> Search queries are routed securely through our proxy server (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Workers</a>) to filter search intent via the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API</a> and fetch video results via <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer">YouTube API Services</a> without linking queries to your personal identity.</li>
       <li><strong>Subscription Verification:</strong> When you subscribe, the purchase token issued by Google Play is sent to our server to verify the subscription with Google in real time (stateless), without storing any user or subscription records in a database.</li>
-      <li><strong>We Do Not Sell Your Data:</strong> We never sell, rent, or share user data with anyone for marketing purposes.</li>
+      <li><strong>We Do Not Sell Your Data:</strong> We never sell, rent, or share user data with anyone for marketing purposes, other than what the third-party advertising and analytics services listed in Section 2 collect under their own policies.</li>
     </ul>
   </section>
 
@@ -645,25 +637,27 @@ footer {
     <h2><span class="num">2</span>🔗 Third-Party Services</h2>
     <p>Our app relies on trusted third-party services that may collect device identifiers in accordance with their own privacy policies:</p>
     <ul>
-      <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Billing</a>:</strong> Used for secure processing of monthly and annual subscriptions. Payment is handled entirely by Google Play; we do not collect or store your payment card details.</li>
-      <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services</a>:</strong> Used to deliver video playback. By using NeeTube, you also agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
-      <li><strong>Firebase Analytics &amp; Firebase Crashlytics:</strong> Used to monitor app crashes, improve stability, and measure aggregate section usage without collecting your name, email address, or search queries.</li>
-      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>:</strong> Hosts our proxy server, which routes search requests and verifies subscriptions in real time without storing any personal data.</li>
+      <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play Billing</a>:</strong> Used for secure processing of monthly and annual subscriptions. Payment is handled entirely by Google Play; we do not collect or store your payment card details.</li>
+      <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer">YouTube API Services</a>:</strong> Used to deliver video playback. By using NeeTube, you also agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+      <li><strong><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob</a> (Advertising):</strong> The app shows ads to users who are not subscribed to NeeTube Plus, and ads are removed when you subscribe. The ad service may collect your Advertising ID, IP address, and device and usage data to serve and measure ads and to prevent fraud, in accordance with Google's policies. You can reset your Advertising ID or opt out of ads personalization at any time in your device settings.</li>
+      <li><strong>Firebase Analytics &amp; Firebase Crashlytics:</strong> Used to monitor app crashes, improve stability, and measure aggregate section usage without collecting your name, email address, or search queries. They may automatically collect an app instance ID and basic device information as described in the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase privacy information</a>.</li>
+      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>:</strong> Hosts our proxy server, which routes search requests and verifies subscriptions in real time without storing any personal data.</li>
     </ul>
   </section>
 
   <section class="sec">
     <h2><span class="num">3</span>🗂️ Data Retention and Deletion</h2>
     <ul>
-      <li>Watch history entries are automatically pruned after 48 hours or upon reaching local storage limits, and can be manually deleted at any time.</li>
+      <li>Watch history entries are automatically pruned after 48 hours or upon reaching local storage limits, and can be manually deleted at any time. All local app data is also removed when you uninstall the app.</li>
       <li><strong>No account data to delete:</strong> Because no accounts are created and no personal data is stored on our servers, there is no account data for us to delete. Your local data stays fully under your control on your device.</li>
+      <li><strong>Third-party service data:</strong> Advertising and analytics providers retain what they collect under their own policies, and we cannot access it in a way that identifies you personally.</li>
       <li><strong>Cancelling your subscription:</strong> Your paid subscription is cancelled directly from the subscriptions settings in the Google Play Store.</li>
     </ul>
   </section>
 
   <section class="sec">
     <h2><span class="num">4</span>🧒 Children’s Privacy</h2>
-    <p>NeeTube is not intended for children under the age of 13, and we do not knowingly collect personal information from children.</p>
+    <p>NeeTube is not intended for children under the age of 13, and we do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us so we can take appropriate action.</p>
   </section>
 
   <section class="sec">
@@ -688,13 +682,19 @@ footer {
 (function () {
   "use strict";
 
-  const arArticle = document.getElementById("ar");
-  const enArticle = document.getElementById("en");
-  const arButton = document.getElementById("arBtn");
-  const enButton = document.getElementById("enBtn");
+  var STORAGE_KEY = "neetube-privacy-language";
+  var TITLES = {
+    ar: "سياسة الخصوصية | NeeTube - MindfulVideo",
+    en: "Privacy Policy | NeeTube - MindfulVideo"
+  };
 
-  function setLanguage(language) {
-    const isArabic = language === "ar";
+  var arArticle = document.getElementById("ar");
+  var enArticle = document.getElementById("en");
+  var arButton = document.getElementById("arBtn");
+  var enButton = document.getElementById("enBtn");
+
+  function setLanguage(language, persist) {
+    var isArabic = language === "ar";
 
     arArticle.hidden = !isArabic;
     enArticle.hidden = isArabic;
@@ -702,138 +702,168 @@ footer {
     arButton.setAttribute("aria-pressed", String(isArabic));
     enButton.setAttribute("aria-pressed", String(!isArabic));
 
-    document.documentElement.lang = language;
+    document.documentElement.lang = isArabic ? "ar" : "en";
     document.documentElement.dir = isArabic ? "rtl" : "ltr";
+    document.title = TITLES[isArabic ? "ar" : "en"];
 
-    try {
-      localStorage.setItem("neetube-privacy-language", language);
-    } catch (error) {
-      // Language switching still works if local storage is unavailable.
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, isArabic ? "ar" : "en");
+      } catch (error) {
+        // Language switching still works if local storage is unavailable.
+      }
     }
   }
 
-  arButton.addEventListener("click", function () {
-    setLanguage("ar");
-  });
+  arButton.addEventListener("click", function () { setLanguage("ar", true); });
+  enButton.addEventListener("click", function () { setLanguage("en", true); });
 
-  enButton.addEventListener("click", function () {
-    setLanguage("en");
-  });
-
-  let savedLanguage = "ar";
+  /* Initial language: ?lang=ar|en  >  saved choice  >  Arabic (default). */
+  var initialLanguage = "ar";
 
   try {
-    const storedLanguage = localStorage.getItem("neetube-privacy-language");
-    if (storedLanguage === "ar" || storedLanguage === "en") {
-      savedLanguage = storedLanguage;
-    }
+    var stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "ar" || stored === "en") initialLanguage = stored;
   } catch (error) {
     // Use Arabic as the default language.
   }
 
-  setLanguage(savedLanguage);
+  try {
+    var requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "ar" || requested === "en") initialLanguage = requested;
+  } catch (error) {
+    // Ignore malformed query strings.
+  }
+
+  setLanguage(initialLanguage, false);
 
   /* Winter theme: expires locally at midnight on February 1, 2027. */
-  const winterExpiry = new Date("2027-02-01T00:00:00");
-
-  if (new Date() < winterExpiry) {
+  if (new Date() < new Date("2027-02-01T00:00:00")) {
     document.documentElement.classList.add("winter");
   }
 
-  /* Snow animation: 28 flakes, disabled for reduced-motion preferences. */
-  const canvas = document.getElementById("winter-snow");
-  const context = canvas.getContext("2d");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  /* Snow animation: adapts count, size, speed and colour to the screen. */
+  var canvas = document.getElementById("winter-snow");
+  var context = canvas.getContext ? canvas.getContext("2d") : null;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
   if (context && !reduceMotion.matches && document.documentElement.classList.contains("winter")) {
-    const flakes = [];
-    const flakeCount = 28;
-    let width = 0;
-    let height = 0;
-    let animationFrame = null;
+    var flakes = [];
+    var width = 0;
+    var height = 0;
+    var speedScale = 1;
+    var animationFrame = null;
+    var lastTime = 0;
+    var snowRgb = "225,243,255";
 
-    function resizeCanvas() {
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    var readSnowColor = function () {
+      var value = getComputedStyle(document.documentElement).getPropertyValue("--snow").trim();
+      if (value) snowRgb = value;
+    };
 
-      width = window.innerWidth;
-      height = window.innerHeight;
+    var targetCount = function () {
+      return Math.max(30, Math.min(90, Math.round((width * height) / 16000)));
+    };
 
-      canvas.width = Math.floor(width * pixelRatio);
-      canvas.height = Math.floor(height * pixelRatio);
-
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    }
-
-    function createFlake(randomY) {
+    var createFlake = function (randomY) {
       return {
         x: Math.random() * width,
         y: randomY ? Math.random() * height : -10,
-        radius: Math.random() * 2.2 + 1,
-        speed: Math.random() * 0.55 + 0.25,
-        drift: Math.random() * 0.5 - 0.25,
-        opacity: Math.random() * 0.45 + 0.25
+        radius: (Math.random() * 2.2 + 1.2) * (width < 600 ? 1.1 : 1),
+        speed: (Math.random() * 0.6 + 0.3) * speedScale,
+        drift: Math.random() * 0.6 - 0.3,
+        phase: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.4 + 0.45
       };
-    }
+    };
 
-    function initializeFlakes() {
-      flakes.length = 0;
+    var resizeCanvas = function () {
+      var pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
-      for (let i = 0; i < flakeCount; i++) {
-        flakes.push(createFlake(true));
+      width = document.documentElement.clientWidth || window.innerWidth;
+      height = window.innerHeight;
+      speedScale = Math.max(0.8, Math.min(1.4, height / 700));
+
+      canvas.width = Math.floor(width * pixelRatio);
+      canvas.height = Math.floor(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      var wanted = targetCount();
+      while (flakes.length < wanted) flakes.push(createFlake(true));
+      if (flakes.length > wanted) flakes.length = wanted;
+
+      for (var k = 0; k < flakes.length; k++) {
+        if (flakes[k].x > width) flakes[k].x = Math.random() * width;
+        if (flakes[k].y > height) flakes[k].y = Math.random() * height;
       }
-    }
+    };
 
-    function drawSnow() {
+    var stopSnow = function () {
+      if (animationFrame !== null) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+    };
+
+    var drawSnow = function (time) {
+      var step = lastTime ? Math.min((time - lastTime) / 16.67, 3) : 1;
+      lastTime = time;
+
       context.clearRect(0, 0, width, height);
 
-      for (const flake of flakes) {
+      for (var n = 0; n < flakes.length; n++) {
+        var flake = flakes[n];
+
         context.beginPath();
         context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        context.fillStyle = "rgba(220, 240, 255, " + flake.opacity + ")";
+        context.fillStyle = "rgba(" + snowRgb + "," + flake.opacity + ")";
         context.fill();
 
-        flake.y += flake.speed;
-        flake.x += flake.drift;
+        flake.phase += 0.015 * step;
+        flake.y += flake.speed * step;
+        flake.x += (flake.drift + Math.sin(flake.phase) * 0.25) * step;
 
-        if (flake.y > height + 10) {
-          Object.assign(flake, createFlake(false));
-        }
-
+        if (flake.y > height + 10) Object.assign(flake, createFlake(false));
         if (flake.x > width + 10) flake.x = -10;
         if (flake.x < -10) flake.x = width + 10;
       }
 
       animationFrame = window.requestAnimationFrame(drawSnow);
-    }
+    };
 
+    var startSnow = function () {
+      if (animationFrame === null && !document.hidden && !reduceMotion.matches) {
+        lastTime = 0;
+        animationFrame = window.requestAnimationFrame(drawSnow);
+      }
+    };
+
+    readSnowColor();
     resizeCanvas();
-    initializeFlakes();
-    drawSnow();
+    startSnow();
 
-    window.addEventListener("resize", function () {
-      resizeCanvas();
-    }, { passive: true });
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("orientationchange", function () { setTimeout(resizeCanvas, 250); });
 
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        if (animationFrame !== null) {
-          window.cancelAnimationFrame(animationFrame);
-          animationFrame = null;
-        }
-      } else if (animationFrame === null) {
-        drawSnow();
-      }
+      if (document.hidden) stopSnow(); else startSnow();
     });
 
-    if (typeof reduceMotion.addEventListener === "function") {
-      reduceMotion.addEventListener("change", function (event) {
-        if (event.matches && animationFrame !== null) {
-          window.cancelAnimationFrame(animationFrame);
-          animationFrame = null;
-          context.clearRect(0, 0, width, height);
-        }
-      });
-    }
+    var listen = function (query, handler) {
+      if (typeof query.addEventListener === "function") query.addEventListener("change", handler);
+      else if (typeof query.addListener === "function") query.addListener(handler);
+    };
+
+    listen(colorScheme, readSnowColor);
+    listen(reduceMotion, function (event) {
+      if (event.matches) {
+        stopSnow();
+        context.clearRect(0, 0, width, height);
+      } else {
+        startSnow();
+      }
+    });
   } else {
     canvas.style.display = "none";
   }
