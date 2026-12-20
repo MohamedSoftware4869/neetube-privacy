@@ -1,369 +1,80 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta name="google-site-verification" content="M6YBx-Eq_XeRIFQr5ZuxbZT3TTbbPY5GW-ArMA6pjlI" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سياسة الخصوصية | Privacy Policy – NeeTube</title>
-<meta name="description" content="Privacy Policy for NeeTube – سياسة الخصوصية لتطبيق NeeTube">
-<meta name="color-scheme" content="light dark">
-<style>
-  :root {
-    --bg:#f3f6f6; --card:#ffffff; --text:#1c2a2e; --muted:#64767c;
-    --accent:#1f6f68; --accent-soft:#e3f1ef; --border:#dde6e7;
-    --shadow:0 1px 2px rgba(16,40,44,.05), 0 6px 20px rgba(16,40,44,.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:#0f1517; --card:#172023; --text:#e5eced; --muted:#93a5a9;
-      --accent:#6cc4ba; --accent-soft:#1a2c2c; --border:#25343a;
-      --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
-    }
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:"Segoe UI","Noto Sans Arabic",Tahoma,system-ui,-apple-system,Arial,sans-serif;
-    line-height:1.85; font-size:16px; -webkit-text-size-adjust:100%;
-    overflow-wrap:break-word; word-break:normal;
-  }
+Update our NeeTube Privacy Policy HTML file (`index.html` in the `neetube-privacy`
+repo) to accurately reflect v1.2.1 of the Android app (`com.mohamedsoftware.neetube`).
+Keep the exact same layout, structure, and bilingual (Arabic & English) design.
+Apply ONLY these 4 changes. Do not touch anything else.
 
-  /* ---------- Language-specific typography ----------
-     Works by the page language (html[lang]), not the device language,
-     so an English-language phone that picks Arabic gets proper Arabic text. */
-  html[lang="ar"] body {
-    font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,system-ui,-apple-system,Arial,sans-serif;
-    line-height:1.95; letter-spacing:0;
-  }
-  html[lang="en"] body {
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;
-    line-height:1.7;
-  }
-  bdi { unicode-bidi:isolate; }
+## 1. Remove Google AdMob (Arabic & English, Section 2 - Third-Party Services)
+- Delete the entire bullet for `Google AdMob` (including Adaptive Banner Ads,
+  Advertising ID, and Google UMP). AdMob was completely removed from the app.
 
-  /* ---------- Top bar ---------- */
-  .topbar {
-    position:sticky; top:0; z-index:10;
-    background:color-mix(in srgb, var(--card) 88%, transparent);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  .topbar-inner {
-    max-width:860px; margin:0 auto; padding:10px 16px;
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-  }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; }
-  .logo {
-    width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--bg);
-    display:grid; place-items:center; font-weight:800; font-size:1rem; flex:none;
-  }
-  .switch { display:flex; background:var(--accent-soft); border-radius:999px; padding:3px; flex:none; }
-  .switch button {
-    border:0; background:transparent; color:var(--accent); font:inherit; font-size:.9rem; font-weight:600;
-    padding:5px 16px; border-radius:999px; cursor:pointer;
-    transition:background-color .2s ease, color .2s ease;
-  }
-  .switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  .switch button[aria-pressed="true"] { background:var(--accent); color:var(--bg); }
+## 2. Add Firebase Analytics & Crashlytics (Arabic & English, Section 2)
+- Arabic bullet:
+  <li><strong>Firebase Analytics و Firebase Crashlytics:</strong> نستخدمهما لرصد الأعطال التقنية وتحسين استقرار التطبيق، وقياس الاستخدام العام للأقسام دون جمع أسماء أو بريد إلكتروني أو نصوص البحث التي تكتبها.</li>
+- English bullet:
+  <li><strong>Firebase Analytics &amp; Firebase Crashlytics:</strong> Used to monitor app crashes, improve stability, and measure aggregate section usage without collecting your name, email address, or search queries.</li>
 
-  /* ---------- Layout ---------- */
-  .wrap { max-width:860px; margin:0 auto; padding:0 16px 56px; }
+## 3. Fix Arabic spacing typo (Section 1 - Locally Stored Data)
+- Change `إعدادات اللغةوإعدادات ** مؤقت الجلسة والاستراحة**`
+  to `إعدادات اللغة وإعدادات <strong>مؤقت الجلسة والاستراحة</strong>`.
 
-  .hero { text-align:center; padding:40px 8px 24px; }
-  .hero .badge {
-    display:inline-block; background:var(--accent-soft); color:var(--accent);
-    padding:4px 14px; border-radius:999px; font-size:.85rem; font-weight:600; margin-bottom:12px;
-  }
-  .hero h1 { margin:0 0 8px; font-size:clamp(1.6rem, 5vw, 2.2rem); line-height:1.3; }
-  .hero p { margin:0 auto; max-width:620px; color:var(--muted); }
-  .meta { margin-top:14px; font-size:.9rem; color:var(--muted); }
-  .meta strong { color:var(--text); }
+## 4. Add the Winter theme with falling snow (matches the app's winter event)
+The app has a winter event theme that expires on 1 February 2027 (local time).
+Mirror it on the page, using ONLY CSS/JS inside the existing <style> and <script>
+blocks. No external files, libraries, fonts, or images.
 
-  /* ---------- Quick summary ---------- */
-  .summary {
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin:8px 0 28px;
-  }
-  .summary div {
-    background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px;
-    box-shadow:var(--shadow); font-size:.93rem; line-height:1.6;
-  }
-  .summary b { display:block; color:var(--accent); margin-bottom:2px; }
+### 4a. Activation and expiry
+- In the existing script, add class `winter` to <html> only if
+  `new Date() < new Date(2027, 1, 1)`. After that date the page automatically
+  returns to the current teal theme (no code removal needed).
+- All winter styles must be scoped under `html.winter`, so the default look is
+  unchanged when the class is absent.
 
-  /* ---------- Sections ---------- */
-  article { display:block; }
-  .sec {
-    background:var(--card); border:1px solid var(--border); border-radius:16px;
-    padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow);
-  }
-  .sec h2 {
-    display:flex; align-items:center; gap:12px; margin:0 0 10px; font-size:1.15rem; line-height:1.4;
-  }
-  .num {
-    flex:none; width:30px; height:30px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
-    display:grid; place-items:center; font-size:.9rem; font-weight:800;
-  }
-  .sec p { margin:8px 0; }
-  .sec ul { margin:8px 0 0; padding:0; list-style:none; }
-  .sec li {
-    position:relative; padding-inline-start:20px; margin:10px 0;
-  }
-  .sec li::before {
-    content:""; position:absolute; inset-inline-start:0; top:.8em; width:7px; height:7px;
-    border-radius:50%; background:var(--accent);
-  }
-  .sec li strong { color:var(--text); }
-  a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; cursor:pointer; -webkit-tap-highlight-color:rgba(31,111,104,.2); }
-  a:hover { text-decoration-thickness:2px; }
-  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+### 4b. Colors (dark mode = exact app palette)
+Under `html.winter` inside `@media (prefers-color-scheme: dark)` set:
+  --bg:#0D151E; --card:#14212E; --text:#E8F1F5; --muted:#8DA3B5;
+  --accent:#5EC2E6; --accent-soft:#182C3D; --border:#203548;
+Also use #8CD3EE as the secondary ice-blue (links hover, badge accents).
+Light mode (the app is dark-only, so use a light icy variant):
+  --bg:#EAF4F8; --card:#FFFFFF; --text:#12212B; --muted:#4F6B7A;
+  --accent:#1B7FA3; --accent-soft:#DCEEF5; --border:#C9DEE8;
+Keep text contrast at WCAG AA or better in both modes.
+Update the `.logo` / `.switch` / `.badge` accents through the variables only.
 
-  /* ---------- Contact ---------- */
-  .contact {
-    background:linear-gradient(135deg, var(--accent-soft), var(--card));
-    border:1px solid var(--border); border-radius:16px; padding:22px; margin-top:8px; box-shadow:var(--shadow);
-  }
-  .contact h2 { margin:0 0 6px; font-size:1.15rem; display:flex; gap:12px; align-items:center; }
-  .contact p { margin:6px 0 14px; }
-  .mail {
-    display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--border);
-    border-radius:12px; padding:10px 14px; max-width:100%;
-  }
-  .mail span.ico { flex:none; }
-  .mail a {
-    direction:ltr; unicode-bidi:plaintext; text-align:start; font-weight:600;
-    min-width:0; overflow-wrap:anywhere; word-break:break-all; text-decoration:underline;
-  }
-  .mail { position:relative; }
-  .mail a::after { content:""; position:absolute; inset:0; border-radius:12px; } /* the whole box is tappable */
+### 4c. Frosted glacial cards (like the app)
+Under `html.winter`, for `.sec`, `.contact`, and `.summary div`:
+  - background: add a linear-gradient overlay
+    linear-gradient(135deg, rgba(94,194,230,.14), rgba(255,255,255,.07))
+    on top of var(--card).
+  - border: 1px solid with a gradient feel (rgba(255,255,255,.25) to
+    rgba(94,194,230,.45)); a simple semi-transparent border is acceptable.
+Add a small "❄" before the hero badge text in both languages, using a CSS
+::before so the HTML text is not changed.
 
-  footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:32px; }
+### 4d. Falling snow (same behavior as the app's SnowfallBackground)
+- One fixed, full-screen <canvas> created by JS only when `winter` is active:
+  position:fixed; inset:0; pointer-events:none; z-index:0 (content stays above
+  it; keep .topbar z-index above); aria-hidden="true".
+- 28 snowflakes (circles), seeded pseudo-random so the layout is stable.
+  Per flake: radius 1.5 to 3.2 CSS px, fall speed 35 to 80 px/second,
+  opacity 0.25 to 0.6, color randomly #8CD3EE or #E8F1F5 (use a darker
+  ice-blue such as #5EC2E6 in light mode so flakes stay visible),
+  horizontal sway = sin(phase) * amplitude, amplitude 10 to 30 px,
+  sway frequency 1 to 3 rad/second.
+- When a flake passes the bottom it wraps to just above the top.
+- Use requestAnimationFrame with delta-time (not fixed steps), handle
+  window resize and devicePixelRatio, and cap the canvas to the viewport.
+- Battery/accessibility rules (mandatory):
+  * Do not animate when `prefers-reduced-motion: reduce` (render nothing).
+  * Pause the loop when the tab is hidden (visibilitychange) and resume after.
+  * Hide the canvas in print (`@media print { canvas { display:none } }`).
+  * No layout shift, no scroll jank, no extra network requests.
+- Do not change the language toggle logic, localStorage key, hash handling,
+  or any text content.
 
-  /* ---------- Language toggle ---------- */
-  .js .lang { display:none; }
-  .js[data-lang="ar"] .lang[lang="ar"],
-  .js[data-lang="en"] .lang[lang="en"] { display:block; animation:fade .25s ease; }
-  @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior:auto; }
-    .js .lang, .switch button { animation:none !important; transition:none !important; }
-  }
-
-  [dir="ltr"] .sec, [dir="ltr"] .contact, [dir="ltr"] .hero { text-align:start; }
-  [dir="ltr"] .hero { text-align:center; }
-
-  @media print {
-    .topbar { display:none; }
-    body { background:#fff; }
-    .sec, .contact, .summary div { box-shadow:none; }
-    .lang { display:block !important; page-break-before:always; animation:none !important; }
-    .lang:first-of-type { page-break-before:auto; }
-  }
-  @media (max-width:480px) {
-    .sec { padding:16px 16px; }
-    .brand span.name { font-size:1rem; }
-  }
-</style>
-<script>
-  (function () {
-    var d = document.documentElement;
-    d.className += " js";
-
-    var TITLES = {
-      ar: "سياسة الخصوصية | NeeTube",
-      en: "Privacy Policy | NeeTube"
-    };
-
-    // Priority: 1) explicit link (#ar / #en)  2) the visitor's saved choice
-    //           3) device language (first Arabic or English entry)  4) English
-    // A saved choice always wins, so an English-language device that picks Arabic stays in Arabic.
-    function pickLang() {
-      var h = (location.hash || "").replace("#", "").toLowerCase();
-      if (h === "ar" || h === "en") return h;
-      var saved = null;
-      try { saved = localStorage.getItem("neetube-lang"); } catch (e) {}
-      if (saved === "ar" || saved === "en") return saved;
-      var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
-      for (var i = 0; i < list.length; i++) {
-        var l = String(list[i]).toLowerCase();
-        if (l.indexOf("ar") === 0) return "ar";
-        if (l.indexOf("en") === 0) return "en";
-      }
-      return "en";
-    }
-
-    function apply(l, userChoice) {
-      l = (l === "ar") ? "ar" : "en";
-      d.setAttribute("data-lang", l);
-      d.lang = l;
-      d.dir = (l === "ar") ? "rtl" : "ltr";
-      document.title = TITLES[l];
-      var b = document.querySelectorAll(".switch button");
-      for (var i = 0; i < b.length; i++) {
-        b[i].setAttribute("aria-pressed", b[i].getAttribute("data-l") === l ? "true" : "false");
-      }
-      if (userChoice) {
-        try { localStorage.setItem("neetube-lang", l); } catch (e) {}
-        try { history.replaceState(null, "", "#" + l); } catch (e) { /* ignore */ }
-        window.scrollTo({ top: 0 });
-      }
-    }
-
-    window.setLang = function (l) { apply(l, true); };
-
-    apply(pickLang(), false);
-    document.addEventListener("DOMContentLoaded", function () {
-      apply(d.getAttribute("data-lang"), false);
-    });
-  })();
-</script>
-</head>
-<body>
-
-<div class="topbar">
-  <div class="topbar-inner">
-    <div class="brand"><div class="logo">N</div><span class="name">NeeTube</span></div>
-    <div class="switch" role="group" aria-label="Language / اللغة" dir="ltr">
-      <button type="button" data-l="ar" lang="ar" aria-pressed="true" onclick="setLang('ar')">العربية</button>
-      <button type="button" data-l="en" lang="en" aria-pressed="false" onclick="setLang('en')">English</button>
-    </div>
-  </div>
-</div>
-
-<main class="wrap">
-
-<!-- ============================ العربية ============================ -->
-<article class="lang" lang="ar" dir="rtl" id="ar">
-  <header class="hero">
-    <span class="badge">سياسة الخصوصية</span>
-    <h1>سياسة الخصوصية لتطبيق <bdi>NeeTube</bdi></h1>
-    <p>نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيفية جمع المعلومات واستخدامها وحمايتها عند استخدامك التطبيق.</p>
-    <div class="meta"><strong>آخر تحديث:</strong> ديسمبر 2026 &nbsp;·&nbsp; <strong>المطوّر:</strong> <bdi>MohamedSoftware</bdi></div>
-  </header>
-
-  <div class="summary">
-    <div><b>بدون حسابات أو بريد إلكتروني</b>لا حاجة لتسجيل الدخول ولا لتقديم أي بيانات شخصية.</div>
-    <div><b>سجل المشاهدة محلي</b>يُحفظ على جهازك فقط ولا يُرسل إلى خوادمنا.</div>
-    <div><b>لا نبيع بياناتك</b>ولا نشاركها مع أي جهة لأغراض تسويقية.</div>
-    <div><b>تحكّم فوري في بياناتك</b>امسح بياناتك المحلية بنقرة واحدة من داخل التطبيق.</div>
-  </div>
-
-  <p style="margin:0 0 18px">مرحبًا بك في تطبيق <strong><bdi>NeeTube - MindfulVideo</bdi></strong> (المملوك والمطوَّر بواسطة <strong><bdi>MohamedSoftware</bdi></strong>).</p>
-
-  <section class="sec">
-    <h2><span class="num">1</span>المعلومات التي نجمعها وكيفية استخدامها</h2>
-    <ul>
-      <li><strong>الاستخدام بدون حساب (<bdi>No Account Required</bdi>):</strong> يعمل التطبيق بالكامل دون تسجيل دخول، ولا نجمع اسمك ولا بريدك الإلكتروني ولا أي بيانات شخصية أخرى. ويظل اشتراكك في <bdi>NeeTube Plus</bdi> فعّالًا على جهازك عبر حساب <bdi>Google Play</bdi> الخاص بك.</li>
-      <li><strong>البيانات المخزَّنة محليًا على جهازك (<bdi>Local Storage</bdi>):</strong> يُخزَّن <strong>سجل المشاهدة</strong> (<bdi>Watch History</bdi>) وذاكرة التخزين المؤقت للبحث (<bdi>Search Cache</bdi>) وإعدادات اللغة و<strong>إعدادات مؤقت الجلسة والاستراحة</strong> <strong>محليًا على جهازك فقط</strong>. لا نرسل سجل مشاهداتك إلى أي خادم خارجي، ويمكنك مسحه أو إيقافه مؤقتًا في أي وقت من داخل التطبيق.</li>
-      <li><strong>استعلامات البحث والذكاء الاصطناعي:</strong> عند البحث عن مقاطع فيديو، نمرّر نص البحث عبر الخادم الوكيل الآمن الخاص بنا (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"><bdi>Cloudflare Workers</bdi></a>) لمعالجة قصد البحث باستخدام واجهة <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener"><bdi>Gemini API</bdi></a> للذكاء الاصطناعي، ولجلب نتائج مقاطع الفيديو من خدمات <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener"><bdi>YouTube API Services</bdi></a>، دون ربط عمليات البحث بهويتك الشخصية.</li>
-      <li><strong>التحقق من الاشتراك:</strong> عند الاشتراك، نرسل رمز الشراء الذي يصدره <bdi>Google Play</bdi> إلى خادمنا للتحقق من صحة الاشتراك لدى <bdi>Google</bdi> بشكل لحظي (<bdi>Stateless</bdi>)، دون تخزين أي سجلات للمستخدمين أو للاشتراكات في قواعد بيانات.</li>
-      <li><strong>لا نبيع بياناتك:</strong> لا نبيع أي بيانات للمستخدمين ولا نؤجّرها ولا نشاركها مع أي جهة لأغراض تسويقية.</li>
-    </ul>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">2</span>خدمات الجهات الخارجية (<bdi>Third-Party Services</bdi>)</h2>
-    <p>يعتمد التطبيق على خدمات خارجية موثوقة قد تجمع معرّفات الأجهزة وفقًا لسياسات الخصوصية الخاصة بها:</p>
-    <ul>
-      <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener"><bdi>Google Play Billing</bdi></a>:</strong> لمعالجة الاشتراكات الشهرية والسنوية المدفوعة بأمان. تتم عملية الدفع بالكامل لدى <bdi>Google Play</bdi>، ولا نجمع بيانات بطاقة الدفع الخاصة بك ولا نخزّنها.</li>
-      <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener"><bdi>YouTube API Services</bdi></a>:</strong> لعرض مقاطع الفيديو داخل التطبيق. باستخدامك التطبيق، فإنك توافق أيضًا على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">شروط خدمة <bdi>YouTube</bdi></a> و<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية <bdi>Google</bdi></a>.</li>
-      <li><strong><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener"><bdi>Google AdMob</bdi></a>:</strong> لعرض <strong>إعلانات البانر التكيفية</strong> (<bdi>Adaptive Banner Ads</bdi>) في النسخة المجانية فقط، وتختفي الإعلانات تمامًا عند الاشتراك في باقة <bdi>NeeTube Plus</bdi>. قد تستخدم <bdi>AdMob</bdi> معرّف الإعلانات (<bdi>Advertising ID</bdi>) الخاص بجهازك لعرض الإعلانات وقياس أدائها. وفي المنطقة الاقتصادية الأوروبية (<bdi>EEA</bdi>)، نستخدم منصة <bdi>Google User Messaging Platform</bdi> (<bdi>UMP</bdi>) لطلب موافقتك قبل عرض الإعلانات.</li>
-      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"><bdi>Cloudflare</bdi></a>:</strong> لاستضافة الخادم الوكيل الذي يمرّر طلبات البحث ويتحقق من الاشتراكات لحظيًا دون تخزين أي بيانات شخصية.</li>
-    </ul>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">3</span>الاحتفاظ بالبيانات وحذفها (<bdi>Data Retention &amp; Deletion</bdi>)</h2>
-    <ul>
-      <li>تُحذف عناصر سجل المشاهدة تلقائيًا بعد مرور 48 ساعة أو عند بلوغ الحد الأقصى للتخزين المحلي، ويمكنك أيضًا حذف السجل بالكامل فورًا بنقرة واحدة.</li>
-      <li><strong>لا توجد بيانات حساب لحذفها:</strong> نظرًا لعدم إنشاء حسابات أو تخزين بيانات شخصية على خوادمنا، لا توجد لدينا بيانات حساب لحذفها. وتبقى بياناتك المحلية تحت سيطرتك الكاملة على جهازك.</li>
-      <li><strong>إلغاء الاشتراك:</strong> يتم إلغاء اشتراكك المدفوع مباشرة من إعدادات الاشتراكات في متجر <bdi>Google Play</bdi>.</li>
-    </ul>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">4</span>خصوصية الأطفال (<bdi>Children’s Privacy</bdi>)</h2>
-    <p>تطبيق <bdi>NeeTube</bdi> غير موجَّه للأطفال دون سن 13 عامًا، ولا نجمع عن قصد أي معلومات شخصية من الأطفال.</p>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">5</span>التغييرات على سياسة الخصوصية</h2>
-    <p>قد نحدّث سياسة الخصوصية من وقت لآخر. وسننشر أي تغييرات على هذه الصفحة مع تحديث تاريخ «آخر تحديث» أعلاه.</p>
-  </section>
-
-  <section class="contact">
-    <h2><span class="num">6</span>اتصل بنا (<bdi>Contact Us</bdi>)</h2>
-    <p>إذا كانت لديك أي أسئلة حول سياسة الخصوصية أو أردت طلب حذف بياناتك، يُرجى الاتصال بنا عبر البريد الإلكتروني:</p>
-    <div class="mail"><span class="ico">✉️</span><a href="mailto:mohamed.emad.software1@gmail.com">mohamed.emad.software1@gmail.com</a></div>
-  </section>
-</article>
-
-<!-- ============================ English ============================ -->
-<article class="lang" lang="en" dir="ltr" id="en">
-  <header class="hero">
-    <span class="badge">Privacy Policy</span>
-    <h1>Privacy Policy for NeeTube</h1>
-    <p>We respect your privacy and are committed to protecting your personal data. This policy explains how information is collected, used, and safeguarded when you use our mobile application.</p>
-    <div class="meta"><strong>Last Updated:</strong> December 2026 &nbsp;·&nbsp; <strong>Developer:</strong> MohamedSoftware</div>
-  </header>
-
-  <div class="summary">
-    <div><b>No accounts or email</b>No sign-in and no personal details required.</div>
-    <div><b>Watch history stays local</b>Stored on your device only and never uploaded to our servers.</div>
-    <div><b>We never sell your data</b>Nor share it with anyone for marketing purposes.</div>
-    <div><b>Instant control of your data</b>Clear your local data with one tap from inside the app.</div>
-  </div>
-
-  <p style="margin:0 0 18px">Welcome to <strong>NeeTube - MindfulVideo</strong> (developed and operated by <strong>MohamedSoftware</strong>).</p>
-
-  <section class="sec">
-    <h2><span class="num">1</span>Information We Collect and How We Use It</h2>
-    <ul>
-      <li><strong>No Account Required:</strong> The app works fully without signing in, and we do not collect your name, your email address, or any other personal data. Your NeeTube Plus subscription stays active on your device through your Google Play account.</li>
-      <li><strong>Locally Stored Data:</strong> Your <strong>Watch History</strong>, search cache, language preferences, and <strong>session timer &amp; break reminder settings</strong> are stored <strong>locally on your device only</strong>. We do not upload your watch history to external servers, and you can pause or clear it anytime within the app.</li>
-      <li><strong>Search Queries &amp; AI Processing:</strong> Search queries are routed securely through our proxy server (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Workers</a>) to filter search intent via the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API</a> and fetch video results via <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services</a> without linking queries to your personal identity.</li>
-      <li><strong>Subscription Verification:</strong> When you subscribe, the purchase token issued by Google Play is sent to our server to verify the subscription with Google in real time (stateless), without storing any user or subscription records in a database.</li>
-      <li><strong>We Do Not Sell Your Data:</strong> We never sell, rent, or share user data with anyone for marketing purposes.</li>
-    </ul>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">2</span>Third-Party Services</h2>
-    <p>Our app relies on trusted third-party services that may collect device identifiers in accordance with their own privacy policies:</p>
-    <ul>
-      <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Billing</a>:</strong> Used for secure processing of monthly and annual subscriptions. Payment is handled entirely by Google Play; we do not collect or store your payment card details.</li>
-      <li><strong><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services</a>:</strong> Used to deliver video playback. By using NeeTube, you also agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
-      <li><strong><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob</a>:</strong> Used to display <strong>Adaptive Banner Ads</strong> in the free version only; ads disappear completely when you subscribe to NeeTube Plus. AdMob may use your device's Advertising ID to serve and measure ads. In the European Economic Area (EEA), we use Google's User Messaging Platform (Google UMP) to request your consent before ads are served.</li>
-      <li><strong><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>:</strong> Hosts our proxy server, which routes search requests and verifies subscriptions in real time without storing any personal data.</li>
-    </ul>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">3</span>Data Retention and Deletion</h2>
-    <ul>
-      <li>Watch history entries are automatically pruned after 48 hours or upon reaching local storage limits, and can be manually deleted at any time.</li>
-      <li><strong>No account data to delete:</strong> Because no accounts are created and no personal data is stored on our servers, there is no account data for us to delete. Your local data stays fully under your control on your device.</li>
-      <li><strong>Cancelling your subscription:</strong> Your paid subscription is cancelled directly from the subscriptions settings in the Google Play Store.</li>
-    </ul>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">4</span>Children’s Privacy</h2>
-    <p>NeeTube is not intended for children under the age of 13, and we do not knowingly collect personal information from children.</p>
-  </section>
-
-  <section class="sec">
-    <h2><span class="num">5</span>Changes to This Privacy Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated “Last Updated” date.</p>
-  </section>
-
-  <section class="contact">
-    <h2><span class="num">6</span>Contact Us</h2>
-    <p>If you have any questions regarding this Privacy Policy or data deletion requests, please contact us at:</p>
-    <div class="mail"><span class="ico">✉️</span><a href="mailto:mohamed.emad.software1@gmail.com">mohamed.emad.software1@gmail.com</a></div>
-  </section>
-</article>
-
-<footer><bdi>© 2026 MohamedSoftware · NeeTube - MindfulVideo</bdi></footer>
-</main>
-</body>
-</html>
+## Rules
+- Do NOT edit the privacy text beyond changes 1 to 3.
+- Do NOT change the contact email, links, or the google-site-verification meta.
+- Keep RTL/LTR behavior exactly as it is (dir switching, bdi usage).
+- Test mentally or in a browser: Arabic + English, light + dark,
+  mobile width (360px), reduced-motion on, and print preview.
+- Do NOT commit or push. Show me the full diff for review first.
